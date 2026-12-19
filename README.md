@@ -1,2 +1,2 @@
 Explain the topic of my website. 
-The purpose of this project is to create a simple calculator. It should calculate the number of customers required to achieve a specified turnover—given a specific average order value—as well as the necessary number of potential customers and the required number of contacts.
+The purpose of this project is to create a simple calculator. It should calculate the number of customers required to achieve a specified turnover—given a specific average order value—as well as the necessary number of potential customers and the required number of contacts. When Bulgarian is selected, the following are displayed: form labels, card captions, chart text, chart tooltips, currency options, and number formatting.
