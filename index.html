@@ -19,36 +19,36 @@
 
       <div class="controls">
         <label class="field">
-          <span>Language</span>
+          <span data-i18n="language">Language</span>
           <select id="language">
-            <option value="English">🇺🇸 English</option>
-            <option value="Bulgarian">🇧🇬 Български</option>
+            <option value="English">🇺🇸 us English</option>
+            <option value="Bulgarian">🇧🇬 bg Български</option>
           </select>
         </label>
 
         <label class="field">
-          <span>Currency</span>
+          <span data-i18n="currency">Currency</span>
           <select id="currency">
-            <option value="$">🇺🇸 US Dollar</option>
-            <option value="€">🇪🇺 Euro</option>
-            <option value="£">🇬🇧 Pound</option>
+            <option value="$" data-i18n-option="usd">🇺🇸 US Dollar</option>
+            <option value="€" data-i18n-option="eur">🇪🇺 Euro</option>
+            <option value="£" data-i18n-option="gbp">🇬🇧 Pound</option>
           </select>
         </label>
 
         <label class="field">
-          <span>Campaign Start</span>
+          <span data-i18n="campaignStart">Campaign Start</span>
           <input id="startDate" type="date" value="2026-05-08">
         </label>
 
         <label class="field">
-          <span>Campaign End</span>
+          <span data-i18n="campaignEnd">Campaign End</span>
           <input id="endDate" type="date" value="2026-11-04">
         </label>
 
         <div class="divider"></div>
 
         <label class="field revenue-field">
-          <span>Total Revenue</span>
+          <span data-i18n="totalRevenue">Total Revenue</span>
           <div class="number-wrap">
             <span class="currency-prefix">$</span>
             <input id="revenue" type="number" min="0" step="100" value="10000">
@@ -56,7 +56,7 @@
         </label>
 
         <label class="field revenue-field">
-          <span>Avg. Order Value</span>
+          <span data-i18n="averageOrder">Avg. Order Value</span>
           <div class="number-wrap">
             <span class="currency-prefix">$</span>
             <input id="averageOrder" type="number" min="1" step="100" value="1000">
@@ -68,7 +68,7 @@
     <section class="workspace">
       <div class="chart-panel">
         <div class="chart" id="chart" aria-label="Required monthly prospects, leads and customers chart">
-          <div class="y-title">Months</div>
+          <div class="y-title" data-i18n="months">Months</div>
           <div class="y-axis" aria-hidden="true">
             <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span>
           </div>
@@ -81,7 +81,7 @@
         <article class="result-card prospect-card">
           <div class="card-heading">
             <span class="card-icon prospects-icon" aria-hidden="true">▰</span>
-            <span>Prospects</span>
+            <span data-i18n="prospects">Prospects</span>
             <strong id="prospectRate">100%</strong>
           </div>
           <div class="result-value" id="prospectsValue">125</div>
@@ -91,7 +91,7 @@
         <article class="result-card lead-card">
           <div class="card-heading">
             <span class="card-icon">●</span>
-            <span>Leads</span>
+            <span data-i18n="leads">Leads</span>
             <strong id="leadRate">20%</strong>
           </div>
           <div class="result-value" id="leadsValue">25</div>
@@ -101,7 +101,7 @@
         <article class="result-card customer-card">
           <div class="card-heading">
             <span class="card-icon">♜</span>
-            <span>Customers</span>
+            <span data-i18n="customers">Customers</span>
             <strong id="customerRate">8%</strong>
           </div>
           <div class="result-value" id="customersValue">10</div>
@@ -111,13 +111,13 @@
 
       <section class="slider-panel">
         <label class="slider-row">
-          <span class="slider-label">Lead Response Rate</span>
+          <span class="slider-label" data-i18n="leadResponseRate">Lead Response Rate</span>
           <input id="leadSlider" type="range" min="1" max="100" value="40">
           <strong class="slider-value" id="leadSliderValue">40.00%</strong>
         </label>
 
         <label class="slider-row">
-          <span class="slider-label">Prospect Response Rate</span>
+          <span class="slider-label" data-i18n="prospectResponseRate">Prospect Response Rate</span>
           <input id="prospectSlider" type="range" min="1" max="100" value="20">
           <strong class="slider-value" id="prospectSliderValue">20.00%</strong>
         </label>
