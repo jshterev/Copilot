@@ -5,11 +5,77 @@ const prospectSlider = document.getElementById("prospectSlider");
 const currencySelect = document.getElementById("currency");
 const startDateInput = document.getElementById("startDate");
 const endDateInput = document.getElementById("endDate");
+const languageSelect = document.getElementById("language");
 const plot = document.getElementById("plot");
 const xAxis = document.getElementById("xAxis");
 
+const translations = {
+  English: {
+    language: "Language",
+    currency: "Currency",
+    campaignStart: "Campaign Start",
+    campaignEnd: "Campaign End",
+    totalRevenue: "Total Revenue",
+    averageOrder: "Avg. Order Value",
+    months: "Months",
+    prospects: "Prospects",
+    leads: "Leads",
+    customers: "Customers",
+    leadResponseRate: "Lead Response Rate",
+    prospectResponseRate: "Prospect Response Rate",
+    month: "Month",
+    people: "people",
+    chartLabel: "Required monthly prospects, leads and customers chart",
+    usd: "🇺🇸 US Dollar",
+    eur: "🇪🇺 Euro",
+    gbp: "🇬🇧 Pound"
+  },
+  Bulgarian: {
+    language: "Език",
+    currency: "Валута",
+    campaignStart: "Начало на кампанията",
+    campaignEnd: "Край на кампанията",
+    totalRevenue: "Общи приходи",
+    averageOrder: "Средна стойност на поръчката",
+    months: "Месеци",
+    prospects: "Потенциални клиенти",
+    leads: "Лидове",
+    customers: "Клиенти",
+    leadResponseRate: "Процент отговор на лидове",
+    prospectResponseRate: "Процент отговор на потенциални клиенти",
+    month: "Месец",
+    people: "души",
+    chartLabel: "Диаграма на месечните потенциални клиенти, лидове и клиенти",
+    usd: "🇺🇸 Американски долар",
+    eur: "🇪🇺 Евро",
+    gbp: "🇬🇧 Британска лира"
+  }
+};
+
+function currentLanguage() {
+  return languageSelect.value === "Bulgarian" ? "Bulgarian" : "English";
+}
+
 function formatNumber(value) {
-  return Math.ceil(value).toLocaleString("en-US");
+  const locale = currentLanguage() === "Bulgarian" ? "bg-BG" : "en-US";
+  return Math.ceil(value).toLocaleString(locale);
+}
+
+function applyLanguage() {
+  const language = currentLanguage();
+  const strings = translations[language];
+
+  document.documentElement.lang = language === "Bulgarian" ? "bg" : "en";
+  document.querySelectorAll("[data-i18n]").forEach((element) => {
+    const key = element.dataset.i18n;
+    if (strings[key]) element.textContent = strings[key];
+  });
+  document.querySelectorAll("[data-i18n-option]").forEach((option) => {
+    const key = option.dataset.i18nOption;
+    if (strings[key]) option.textContent = strings[key];
+  });
+  document.getElementById("chart").setAttribute("aria-label", strings.chartLabel);
+  updateChart();
 }
 
 function setRangeFill(slider) {
@@ -17,9 +83,9 @@ function setRangeFill(slider) {
 }
 
 function updateChart() {
-  const customers = Number(document.getElementById("customersValue").textContent.replace(/,/g, ""));
-  const leads = Number(document.getElementById("leadsValue").textContent.replace(/,/g, ""));
-  const prospects = Number(document.getElementById("prospectsValue").textContent.replace(/,/g, ""));
+  const customers = Number(document.getElementById("customersValue").textContent.replace(/[^\d]/g, ""));
+  const leads = Number(document.getElementById("leadsValue").textContent.replace(/[^\d]/g, ""));
+  const prospects = Number(document.getElementById("prospectsValue").textContent.replace(/[^\d]/g, ""));
 
   const start = new Date(`${startDateInput.value}T00:00:00`);
   const end = new Date(`${endDateInput.value}T00:00:00`);
@@ -57,10 +123,10 @@ function updateChart() {
       const tooltip = document.createElement("div");
       tooltip.className = "month-tooltip";
       tooltip.innerHTML =
-        `<strong>Month ${i + 1}</strong>` +
-        `Prospects: ${formatNumber(prospects * monthRatio)}<br>` +
-        `Leads: ${formatNumber(leads * monthRatio)}<br>` +
-        `Customers: ${formatNumber(customers * monthRatio)}`;
+        `<strong>${translations[currentLanguage()].month} ${i + 1}</strong>` +
+        `${translations[currentLanguage()].prospects}: ${formatNumber(prospects * monthRatio)}<br>` +
+        `${translations[currentLanguage()].leads}: ${formatNumber(leads * monthRatio)}<br>` +
+        `${translations[currentLanguage()].customers}: ${formatNumber(customers * monthRatio)}`;
       row.appendChild(tooltip);
     }
     plot.appendChild(row);
@@ -70,9 +136,10 @@ function updateChart() {
   const labelCount = Math.max(2, Math.min(7, monthCount + 1));
   for (let i = 0; i < labelCount; i += 1) {
     const label = document.createElement("span");
-    label.textContent = i === 0 ? "0 people" : i === labelCount - 1
-      ? `${formatNumber(maxValue)} people`
-      : `${formatNumber(maxValue * i / (labelCount - 1))} people`;
+    const people = translations[currentLanguage()].people;
+    label.textContent = i === 0 ? `0 ${people}` : i === labelCount - 1
+      ? `${formatNumber(maxValue)} ${people}`
+      : `${formatNumber(maxValue * i / (labelCount - 1))} ${people}`;
     xAxis.appendChild(label);
   }
 }
@@ -115,4 +182,7 @@ currencySelect.addEventListener("change", () => {
 [revenueInput, averageOrderInput, leadSlider, prospectSlider, startDateInput, endDateInput]
   .forEach((element) => element.addEventListener("input", calculate));
 
+languageSelect.addEventListener("change", applyLanguage);
+
+applyLanguage();
 calculate();
